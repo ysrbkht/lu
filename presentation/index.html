@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>من تراب القرية إلى آفاق الدوحة | ارائه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #07101f;
+      --navy-2: #0d1a2e;
+      --ink: #e9e4d6;
+      --muted: #9aa3b5;
+      --gold: #d4af62;
+      --gold-soft: #f1dca7;
+      --line: rgba(212, 175, 98, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; overflow: hidden; background: var(--navy); }
+
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4vh 6vw;
+      overflow: hidden;
+      animation: fade 0.6s ease;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .bg-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(7, 16, 31, 0.95) 10%, rgba(7, 16, 31, 0.55) 60%, rgba(7, 16, 31, 0.35) 100%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      text-align: center;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      color: var(--gold-soft);
+      font-size: clamp(1.1rem, 2.5vh, 1.8rem);
+      margin-bottom: 2vh;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6.5vh, 5rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: #fff;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--gold);
+      font-size: 0.5em;
+      font-weight: 600;
+      margin-top: 1vh;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4.5vh, 3.2rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1.5vh;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.2vh auto 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vh, 1.4rem);
+      margin-top: 2vh;
+    }
+
+    .quote {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 4.2vh, 2.8rem);
+      line-height: 1.9;
+      color: var(--gold-soft);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .quote small {
+      display: block;
+      margin-top: 2vh;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.45em;
+      color: var(--muted);
+    }
+
+    .points {
+      list-style: none;
+      display: grid;
+      gap: 2vh;
+      margin-top: 3vh;
+      text-align: right;
+      font-size: clamp(1.1rem, 2.8vh, 1.7rem);
+      color: #e4dfd0;
+    }
+
+    .points li::before {
+      content: "◆";
+      color: var(--gold);
+      margin-left: 0.7rem;
+      font-size: 0.7em;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4vw;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .split .text { text-align: right; }
+    .split h2 { text-align: right; }
+    .split h2::after { margin: 1.2vh 0 0; }
+
+    .split p {
+      font-size: clamp(1.05rem, 2.6vh, 1.5rem);
+      color: #d8d3c4;
+      line-height: 2;
+      margin-bottom: 1.5vh;
+    }
+
+    .frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+      max-height: 78vh;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      margin-top: 1.5vh;
+      color: var(--muted);
+      font-size: clamp(0.9rem, 2vh, 1.1rem);
+      text-align: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3vw;
+      margin-top: 4vh;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 3vh 1vw;
+      background: rgba(13, 26, 46, 0.7);
+    }
+
+    .stat b {
+      display: block;
+      font-size: clamp(2.2rem, 6vh, 4rem);
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2.2vh, 1.3rem);
+    }
+
+    .timeline {
+      list-style: none;
+      display: grid;
+      gap: 1.6vh;
+      margin-top: 3vh;
+      text-align: right;
+      position: relative;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 14vw 1fr;
+      gap: 2vw;
+      align-items: baseline;
+      font-size: clamp(1rem, 2.5vh, 1.45rem);
+      padding-bottom: 1.4vh;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .timeline .year { color: var(--gold); font-weight: 700; }
+    .timeline .event { color: #e4dfd0; }
+
+    .grid-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2vw;
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .grid-photos figure {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      height: 40vh;
+    }
+
+    .grid-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .grid-photos figcaption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      padding: 1.5rem 1rem 0.8rem;
+      background: linear-gradient(to top, rgba(7, 16, 31, 0.92), transparent);
+      color: var(--gold-soft);
+      font-size: clamp(0.85rem, 1.8vh, 1.05rem);
+    }
+
+    .final h1 { font-size: clamp(2.2rem, 6vh, 4.2rem); }
+
+    /* Controls */
+    .nav {
+      position: fixed;
+      bottom: 2vh;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      z-index: 10;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav button {
+      background: rgba(212, 175, 98, 0.12);
+      border: 1px solid var(--line);
+      color: var(--gold-soft);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .nav button:hover { background: rgba(212, 175, 98, 0.3); }
+
+    .counter { min-width: 4.5rem; text-align: center; }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to left, var(--gold), var(--gold-soft));
+      transition: width 0.4s ease;
+      z-index: 10;
+    }
+
+    @media (max-width: 800px) {
+      .split { grid-template-columns: 1fr; }
+      .split .text, .split h2 { text-align: center; }
+      .grid-photos { grid-template-columns: 1fr; }
+      .grid-photos figure { height: 28vh; }
+      .stats { grid-template-columns: 1fr; }
+      .timeline li { grid-template-columns: 1fr; gap: 0.3vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" id="progress"></div>
+
+  <main class="deck" id="deck">
+
+    <!-- 1. Title -->
+    <section class="slide active">
+      <img class="bg" src="images/photo-4.jpg" alt="">
+      <div class="bg-shade"></div>
+      <div class="content">
+        <p class="bismillah">بسمه تعالى</p>
+        <h1>من تراب القرية إلى آفاق الدوحة<span>مسابقة قصة رحلة طالب دولي</span></h1>
+        <p class="lead">ياسر بختيار</p>
+      </div>
+    </section>
+
+    <!-- 2. Opening quote -->
+    <section class="slide">
+      <img class="bg" src="images/photo-1.jpg" alt="">
+      <div class="bg-shade"></div>
+      <div class="content">
+        <p class="quote">"إنّ سيرتي الذاتيّة هي حكاية طفل وُلِدَ في إحدى القرى النائية بأفغانستان... رحلة روح من قعر القرية إلى قمة الحضارة."</p>
+      </div>
+    </section>
+
+    <!-- 3. Village and family -->
+    <section class="slide">
+      <div class="split">
+        <div class="text">
+          <h2>في بيت الإيمان والعلم</h2>
+          <p>ولدتُ في إقليم غربي من أفغانستان، حيث البيوت طينية والأزقة ترابية، وصوت الأذان من المسجد القديم هو أول ما حفظته ذاكرتي.</p>
+          <p>لم يتعلّم والداي في المدرسة بسبب الحروب، لكنهما زرعا فينا حب العلم. قال أبي: "فلتتعلموا أنتم... ولتطيروا عالياً خارج قفص الجهل".</p>
+        </div>
+        <figure class="frame">
+          <img src="images/photo-1.jpg" alt="الجامع عمر بن عبد العزيز في قرية كوفان">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Mother's promise -->
+    <section class="slide">
+      <img class="bg" src="images/photo-8.jpg" alt="" style="opacity:0.25">
+      <div class="bg-shade"></div>
+      <div class="content">
+        <h2>وعد أمي</h2>
+        <p class="quote">"إن اجتهدت في دروسك، وظللت أوّل طالب في صفّك... فستسافر إلى الخارج، وسترى بلداناً متقدمة."</p>
+        <p class="lead">كل صباح كنت أردد: "سأكون الأول، وسأحقق حلم أمي، وسأطير".</p>
+      </div>
+    </section>
+
+    <!-- 5. Quran memorisation -->
+    <section class="slide">
+      <div class="split">
+        <figure class="frame">
+          <img src="images/photo-2.jpg" alt="تكريم الطالب بالشهادة">
+        </figure>
+        <div class="text">
+          <h2>ثورة في طريق العلم</h2>
+          <p>في رمضان 2013 جاء حافظ للقرآن إلى قريتنا، فأنشأ القرية دار تحفيظ. تركت المدرسة ودخلتها بشوق.</p>
+          <p>أتممت حفظ القرآن الكريم في سنتين، فمنحتني الصبر والنظام والمثابرة والثقة بالنفس.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Herat -->
+    <section class="slide">
+      <img class="bg" src="images/photo-3.png" alt="" style="object-position: center 40%;">
+      <div class="bg-shade"></div>
+      <div class="content">
+        <h2>من القرية إلى مدينة هرات</h2>
+        <p class="lead">لؤلؤة خراسان، قبلة العلم والعلماء عبر التاريخ</p>
+        <ul class="points">
+          <li>علم الصرف، والنحو، والبلاغة، وأصول الفقه، والتفسير، والحديث، والعقيدة</li>
+          <li>دورة متخصصة في شرح الحديث النبوي وتحليل أسانيده</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Gallery of Herat -->
+    <section class="slide">
+      <div class="content">
+        <h2>الجامع الكبير في هرات</h2>
+        <figure class="frame" style="max-height: 62vh; margin: 2vh auto 0; max-width: 1100px;">
+          <img src="images/photo-4.jpg" alt="الجامع الكبير في قلب مدينة هرات" style="height: 62vh;">
+        </figure>
+        <p class="caption">الجامع الكبير في قلب مدينة هرات</p>
+      </div>
+    </section>
+
+    <!-- 8. Scholarship discovery -->
+    <section class="slide">
+      <div class="content">
+        <h2>اكتشاف نظام المنح</h2>
+        <p class="quote" style="font-size: clamp(1.4rem, 3.6vh, 2.3rem);">"الجامعة تتحمل كل شيء: تذاكر الطيران، الرسوم الدراسية، السكن، والمعيشة، ولا يدفع الطالب ريالا واحدا."</p>
+        <p class="lead">كلامه كان مثل الماء البارد على قلب ظمآن</p>
+      </div>
+    </section>
+
+    <!-- 9. Stats -->
+    <section class="slide">
+      <div class="content">
+        <h2>أرقام الرحلة</h2>
+        <div class="stats">
+          <div class="stat"><b>99.12%</b><span>معدل الثانوية</span></div>
+          <div class="stat"><b>+20</b><span>منحة دراسية تقدمت لها</span></div>
+          <div class="stat"><b>2</b><span>سنتان لحفظ القرآن كاملاً</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Herat university hurdles -->
+    <section class="slide">
+      <div class="content">
+        <h2>عام من الانتظار</h2>
+        <ul class="timeline">
+          <li><span class="year">2021 - 2024</span><span class="event">تعطّل الإجراءات الإدارية بعد تغيّر الحكم في كابل، وانتظار الجواز لعامين</span></li>
+          <li><span class="year">2024</span><span class="event">إلغاء معظم طلبات المنح تلقائياً دون تقييم، ومنها طلبات كثيرة لي</span></li>
+          <li><span class="year">يناير 2025</span><span class="event">القبول المشروط من جامعة لوسيل في الدوحة</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11. Kabul moment -->
+    <section class="slide">
+      <div class="split">
+        <div class="text">
+          <h2>لماذا نتذكر كابل؟</h2>
+          <p>في 15 أغسطس 2021 دخلت طالبان كابل، فتوقفت الرحلات التجارية، وتجمدت الخدمات العامة، وتأخرت أحلام كثير من الطلاب.</p>
+        </div>
+        <figure class="frame">
+          <img src="images/photo-5.png" alt="مشهد فوضوي في مطار كابول">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 12. Passport -->
+    <section class="slide">
+      <div class="split">
+        <figure class="frame" style="max-height: 74vh;">
+          <img src="images/photo-6.jpg" alt="جواز السفر الأفغاني وبطاقات الطيران" style="height: 74vh; object-fit: contain; background:#0b1628;">
+        </figure>
+        <div class="text">
+          <h2>حين يخون الجواز حامله</h2>
+          <p>جواز سفرنا من الأضعف في العالم، وكأن الدول تعاقب حامله على وطنه قبل أن تسأل عن شخصه.</p>
+          <p>استمر هذا العذاب قرابة شهر كامل. فرحت بالتأشيرة، لكنني أدركت أنني تأخرت عن بداية الفصل الدراسي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Arrival -->
+    <section class="slide">
+      <img class="bg" src="images/photo-7.jpg" alt="" style="object-position: center 30%;">
+      <div class="bg-shade"></div>
+      <div class="content">
+        <h2>أول ليلة في الدوحة</h2>
+        <p class="lead">من مطار حمد الدولي إلى حافلة جامعة لوسيل</p>
+      </div>
+    </section>
+
+    <!-- 14. Lusail -->
+    <section class="slide">
+      <div class="split">
+        <figure class="frame">
+          <img src="images/photo-8.jpg" alt="أمام مبنى جامعة لوسيل">
+        </figure>
+        <div class="text">
+          <h2>حين تترجم قطر اهتمامها بالعلم</h2>
+          <p>السكن الجامعي هنا أكثر من غرفة. إنه إعلان عن فلسفة دولة ترى أن العلم لا وطن له.</p>
+          <p>طلاب من أكثر من 50 دولة في سكن واحد، وأول يوم دراسي فتح عينيّ على عوالم جديدة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. Language -->
+    <section class="slide">
+      <div class="content">
+        <h2>تحدي اللهجة</h2>
+        <ul class="points">
+          <li>درست الفصحى سنوات طويلة، لكن الأساتذة والطلاب في قطر يتحدثون باللهجة الخليجية</li>
+          <li>في أربعة أشهر، بالاستماع للقنوات الخليجية ودورة مكثفة، صرت أفهم معظم اللهجات</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 16. Gallery -->
+    <section class="slide">
+      <div class="content" style="max-width: 1200px;">
+        <h2>من الطين إلى الدوحة</h2>
+        <div class="grid-photos" style="margin-top: 3vh;">
+          <figure><img src="images/photo-1.jpg" alt=""><figcaption>القرية وأول مسجد</figcaption></figure>
+          <figure><img src="images/photo-4.jpg" alt=""><figcaption>هرات، الجامع الكبير</figcaption></figure>
+          <figure><img src="images/photo-8.jpg" alt=""><figcaption>جامعة لوسيل</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. Thanks -->
+    <section class="slide final">
+      <img class="bg" src="images/photo-3.png" alt="" style="opacity:0.4">
+      <div class="bg-shade"></div>
+      <div class="content">
+        <h2>شكراً</h2>
+        <p class="quote" style="font-size: clamp(1.2rem, 3vh, 1.9rem);">شكراً لقطر التي آوت الطلاب الضائعين، ولسمو الأمير الذي جعل العلم رايةً لدولته، ولجامعة لوسيل التي لم تفرّق بين جنسية وأخرى.</p>
+        <p class="lead">ياسر بختيار</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="nav">
+    <button id="prev" aria-label="السابق">&#8594;</button>
+    <span class="counter" id="counter"></span>
+    <button id="next" aria-label="التالي">&#8592;</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let current = 0;
+
+    function show(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      counter.textContent = (current + 1) + ' / ' + slides.length;
+      progress.style.width = ((current + 1) / slides.length * 100) + '%';
+    }
+
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') show(current + 1);
+      if (e.key === 'ArrowRight' || e.key === 'PageUp') show(current - 1);
+    });
+
+    let startX = null;
+    document.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(dx > 0 ? current - 1 : current + 1);
+      startX = null;
+    });
+
+    show(0);
+  </script>
+</body>
+</html>
