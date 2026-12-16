@@ -1,37 +1,38 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="night">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ياسر بختيار">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0b0c1c">
   <title>من تراب القرية إلى آفاق الدوحة | ياسر بختيار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="deck.css">
 </head>
 <body>
 
-  <main class="stage" id="stage" data-tone="dark">
+  <main class="stage" id="stage" data-photo="false">
 
     <div class="progress" aria-hidden="true"><span></span></div>
     <div class="chapter" id="chapter" aria-hidden="true"></div>
 
     <!-- 1. Cover -->
-    <section class="slide" data-chapter="الغلاف">
+    <section class="slide photo" data-chapter="الغلاف">
       <div class="bg" style="background-image:url('images/photo-4.jpg')"></div>
       <div class="veil strong"></div>
       <div class="wrap center">
         <p class="eyebrow" data-b>بسمه تعالى · مسابقة قصة رحلة طالب دولي</p>
         <h1 class="display" data-b>من تراب القرية<em>إلى آفاق الدوحة</em></h1>
         <p class="attrib" data-b>ياسر بختيار</p>
+        <div class="logo-chip" data-b><img src="images/lusail-logo.png" alt="شعار جامعة لوسيل"></div>
       </div>
     </section>
 
     <!-- 2. Opening -->
-    <section class="slide" data-chapter="المقدمة">
+    <section class="slide photo" data-chapter="المقدمة">
       <div class="bg" style="background-image:url('images/photo-1.jpg')"></div>
       <div class="veil strong"></div>
       <div class="wrap center">
@@ -41,14 +42,14 @@
     </section>
 
     <!-- 3. Route -->
-    <section class="slide light" data-chapter="الطريق">
+    <section class="slide" data-chapter="الطريق">
       <div class="wrap center">
         <p class="eyebrow" data-b>الطريق</p>
         <h2 class="title" data-b>من كوفان إلى الدوحة</h2>
         <div class="route">
-          <div class="stop" data-b>كوفان<span>غرب أفغانستان</span></div>
-          <div class="stop" data-b>هرات<span>المدرسة الدينية</span></div>
-          <div class="stop" data-b>الدوحة<span>جامعة لوسيل</span></div>
+          <div class="stop" data-n="01" data-b><b>كوفان</b><span>قرية في غرب أفغانستان، والمسجد والكتّاب أول مدرسة</span></div>
+          <div class="stop" data-n="02" data-b><b>هرات</b><span>المدرسة الدينية، وعلوم العربية والحديث، وانتظار المنح</span></div>
+          <div class="stop" data-n="03" data-b><b>الدوحة</b><span>جامعة لوسيل، وسكن يجمع طلاباً من أكثر من 50 دولة</span></div>
         </div>
       </div>
     </section>
@@ -79,7 +80,7 @@
     </section>
 
     <!-- 6. Quran -->
-    <section class="slide light" data-chapter="ثورة في طريق العلم">
+    <section class="slide" data-chapter="ثورة في طريق العلم">
       <div class="wrap split rev">
         <figure class="media tall" data-b>
           <img src="images/photo-2.jpg" alt="تكريم الطالب بالشهادة وسط أهل القرية" style="object-position:56% 50%">
@@ -95,19 +96,19 @@
     </section>
 
     <!-- 7. Herat panorama -->
-    <section class="slide light" data-chapter="هرات">
+    <section class="slide" data-chapter="هرات">
       <div class="wrap center">
         <p class="eyebrow" data-b>الفصل الرابع</p>
         <h2 class="display" data-b>لؤلؤة خراسان</h2>
-        <figure class="media" data-b style="margin-top:clamp(28px,6vh,60px);background:none;box-shadow:none;border-radius:0">
-          <img src="images/photo-3.png" alt="بانوراما لقلعة هرات" style="height:auto">
+        <figure class="media flat" data-b style="margin-top:clamp(28px,6vh,60px)">
+          <img src="images/photo-3.png" alt="بانوراما لقلعة هرات">
         </figure>
         <p class="caption" data-b>قلعة هرات، قبلة العلم والعلماء عبر التاريخ</p>
       </div>
     </section>
 
     <!-- 8. Herat studies -->
-    <section class="slide light" data-chapter="العلم في هرات">
+    <section class="slide" data-chapter="العلم في هرات">
       <div class="wrap center">
         <p class="eyebrow" data-b>العلم في هرات</p>
         <h2 class="title" data-b>مدرسة دينية عريقة وعلوم متنوعة</h2>
@@ -129,7 +130,7 @@
     </section>
 
     <!-- 10. Numbers -->
-    <section class="slide light" data-chapter="بالأرقام">
+    <section class="slide" data-chapter="بالأرقام">
       <div class="wrap center">
         <p class="eyebrow" data-b>بالأرقام</p>
         <h2 class="title" data-b>سنوات من الكفاح والمثابرة</h2>
@@ -156,12 +157,12 @@
     </section>
 
     <!-- 12. Kabul -->
-    <section class="slide full" data-chapter="لماذا نتذكر كابل؟">
+    <section class="slide photo full" data-chapter="لماذا نتذكر كابل؟">
       <div class="bg" style="background-image:url('images/photo-5.png')"></div>
       <div class="veil strong"></div>
       <div class="wrap">
         <p class="eyebrow" data-b>لماذا نتذكر كابل؟</p>
-        <h2 class="display" data-b>في 15 أغسطس 2021</h2>
+        <h2 class="display" data-b>في 15 أغسطس<em>2021</em></h2>
         <p class="body" data-b>دخلت طالبان العاصمة، فتجمّدت الخدمات العامة، وتأخرت أحلام كثير من الطلاب، ومنهم أنا.</p>
       </div>
     </section>
@@ -183,7 +184,7 @@
     </section>
 
     <!-- 14. Arrival -->
-    <section class="slide light" data-chapter="أول ليلة في الدوحة">
+    <section class="slide" data-chapter="أول ليلة في الدوحة">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-b>الفصل السابع</p>
@@ -214,7 +215,7 @@
     </section>
 
     <!-- 16. Comeback -->
-    <section class="slide light" data-chapter="من السقوط إلى التفوق">
+    <section class="slide" data-chapter="من السقوط إلى التفوق">
       <div class="wrap split">
         <div>
           <p class="eyebrow" data-b>من السقوط إلى التفوق</p>
@@ -228,8 +229,10 @@
       </div>
     </section>
 
-    <!-- 17. Thanks -->
-    <section class="slide light" data-chapter="الشكر والامتنان">
+    <!-- 17. Thanks, on the Qatari flag -->
+    <section class="slide photo" data-chapter="الشكر والامتنان">
+      <div class="bg" style="background-image:url('images/photo-8.jpg'); background-position: 92% 28%;"></div>
+      <div class="veil strong"></div>
       <div class="wrap">
         <p class="eyebrow" data-b>الشكر والامتنان</p>
         <h2 class="title" data-b>شكراً لمن آوى الطالب الغريب</h2>
@@ -243,10 +246,10 @@
     </section>
 
     <!-- 18. Closing -->
-    <section class="slide" data-chapter="الختام">
+    <section class="slide photo closing" data-chapter="الختام">
       <div class="bg" style="background-image:url('images/photo-4.jpg')"></div>
       <div class="veil strong"></div>
-      <div class="wrap center closing">
+      <div class="wrap center">
         <p class="prayer" data-b>«وآخر دعوانا أن الحمد لله رب العالمين، الذي هيّأ لنا هذه الفرصة، ووهبنا هذه النعمة، وجعلنا من الساعين في طلب العلم، والمخلصين في خدمة وطننا».</p>
         <p class="name" data-b>ياسر بختيار</p>
       </div>
@@ -263,6 +266,10 @@
       </button>
       <button class="icon-btn" id="index-btn" type="button" aria-label="فهرس الشرائح">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="تغيير المظهر">
+        <svg class="ic-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ic-day" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       <button class="icon-btn" id="full" type="button" aria-label="ملء الشاشة">
         <svg class="ic-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
@@ -283,6 +290,7 @@
 
   <script>
     const $ = (id) => document.getElementById(id);
+    const root = document.documentElement;
     const stage = $('stage');
     const slides = Array.from(stage.querySelectorAll('.slide'));
     const prevBtn = $('prev');
@@ -292,6 +300,7 @@
     const progressEl = stage.querySelector('.progress');
     const pipsEl = $('pips');
     const fullBtn = $('full');
+    const themeBtn = $('theme');
     const dlg = $('index');
     const listEl = $('list');
     const noticeEl = $('notice');
@@ -325,7 +334,7 @@
       current = i;
       const s = slides[current];
       s.classList.add('active');
-      stage.dataset.tone = s.classList.contains('light') ? 'light' : 'dark';
+      stage.dataset.photo = s.classList.contains('photo') ? 'true' : 'false';
       chapterEl.textContent = s.dataset.chapter || '';
       countEl.textContent = (current + 1) + ' / ' + slides.length;
       progressEl.style.setProperty('--progress', ((current + 1) / slides.length * 100) + '%');
@@ -340,6 +349,19 @@
     nextBtn.addEventListener('click', () => show(current + 1));
     prevBtn.addEventListener('click', () => show(current - 1));
 
+    function setTheme(name) {
+      root.dataset.theme = name;
+      const isDay = name === 'day';
+      themeBtn.querySelector('.ic-night').hidden = isDay;
+      themeBtn.querySelector('.ic-day').hidden = !isDay;
+      themeBtn.setAttribute('aria-label', isDay ? 'التحويل إلى المظهر الليلي' : 'التحويل إلى المظهر النهاري');
+      document.querySelector('meta[name=theme-color]').setAttribute('content', isDay ? '#fff8ef' : '#0b0c1c');
+      try { localStorage.setItem('deck-theme', name); } catch (e) {}
+    }
+
+    themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'day' ? 'night' : 'day'));
+    try { setTheme(localStorage.getItem('deck-theme') === 'day' ? 'day' : 'night'); } catch (e) { setTheme('night'); }
+
     function notify(msg) {
       noticeEl.textContent = msg;
       noticeEl.hidden = false;
@@ -352,7 +374,6 @@
         document.exitFullscreen();
         return;
       }
-      const root = document.documentElement;
       if (!root.requestFullscreen) {
         notify('ملء الشاشة غير متاح في هذا المتصفح');
         return;
@@ -390,6 +411,7 @@
         case 'End': show(slides.length - 1); break;
         case 'f': case 'F': toggleFullscreen(); break;
         case 'o': case 'O': dlg.showModal(); break;
+        case 't': case 'T': themeBtn.click(); break;
       }
     });
 
