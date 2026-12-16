@@ -20,9 +20,9 @@ p,h1,h2,figure,blockquote{margin:0}
 .split.reverse .image{grid-column:1;grid-row:1}.split.reverse .copy{grid-column:2;grid-row:1}
 .kicker{display:flex;align-items:center;gap:.8em;color:var(--accent);font-size:clamp(.79rem,1.12vw,1.16rem);font-weight:800;margin-bottom:.8rem}
 .kicker::before{content:'';width:1.65em;height:1px;background:currentColor}
-.headline{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,min(6.4vw,10.5vh),7.4rem);line-height:1.05;text-wrap:balance}
+.headline{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,min(6.4vw,10.5vh),7.4rem);line-height:1.22;text-wrap:balance}
 .headline em{display:block;color:var(--accent);font-style:normal}
-.copy>p:not(.kicker),.deck-caption{color:var(--copy);font-size:clamp(1rem,min(1.8vw,3.6vh),1.75rem);line-height:1.75;max-width:34ch;margin-top:clamp(10px,2.5vh,28px);text-wrap:pretty}
+.copy>p:not(.kicker),.deck-caption{color:var(--copy);font-size:clamp(1rem,min(1.8vw,3.6vh),1.75rem);line-height:1.75;max-width:34ch;margin-top:clamp(26px,6vh,58px);text-wrap:pretty}
 .image{position:relative;min-width:0;align-self:center}
 .image img{display:block;width:100%;height:clamp(180px,54vh,700px);object-fit:cover;background:#21151a}
 .image.square img{object-position:50% 47%}
@@ -65,7 +65,7 @@ p,h1,h2,figure,blockquote{margin:0}
 .sigils{position:absolute;pointer-events:none;inset:auto auto -4% -7%;width:min(41vw,590px);color:#f3bf8427;z-index:0}
 .quote-slide .layout,.closing .layout{text-align:center;max-width:1020px}
 .quote-slide .kicker,.closing .kicker{justify-content:center}
-.quote-slide blockquote{font-family:var(--display);font-size:clamp(2.25rem,min(5.6vw,8.9vh),6rem);line-height:1.28;font-weight:700;text-wrap:balance}
+.quote-slide blockquote{font-family:var(--display);font-size:clamp(2.25rem,min(5.6vw,8.9vh),6rem);line-height:1.5;font-weight:700;text-wrap:balance}
 .quote-slide blockquote strong{color:var(--accent)}
 .quote-slide .attribution{color:var(--copy);margin-top:20px;font-weight:700}
 .quote-mark{display:block;color:var(--accent);font-family:var(--display);font-size:6rem;line-height:.65;margin-bottom:8px}
@@ -76,7 +76,7 @@ p,h1,h2,figure,blockquote{margin:0}
 .route{list-style:none;margin:clamp(25px,5vh,55px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:start;counter-reset:leg}
 .route li{position:relative;padding:18px 13px 0;border-top:1px solid #e4a96878;counter-increment:leg;color:var(--copy);font-size:clamp(.8rem,1.3vw,1.25rem)}
 .route li::before{content:'0' counter(leg);position:absolute;top:-12px;right:10px;padding:0 6px;border:1px solid #e4a96898;background:#311723;color:var(--gold);font-size:.72rem;font-weight:800}
-.route strong{display:block;color:var(--sand);font-size:1.3em}
+.route strong{display:block;color:var(--accent);font-size:1.3em}
 .numbers{width:100%;margin-top:clamp(16px,5vh,45px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,25px)}
 .number{border-top:2px solid var(--accent);padding:clamp(6px,2vh,20px) 0 0}
 .number b,.score{display:block;font-family:var(--display);font-size:clamp(1.95rem,min(6.8vw,11vh),7rem);color:var(--accent);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
